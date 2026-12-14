@@ -1,7 +1,16 @@
+using Microsoft.EntityFrameworkCore;
+using Nayloth.Data.Entities;
 var builder = WebApplication.CreateBuilder(args);
+// Read the connection string from configuration (user secrets in development).
+var connectionString = builder.Configuration.GetConnectionString("Nayloth")
+    ?? throw new InvalidOperationException("Connection string 'Nayloth' not found.");
+
+builder.Services.AddDbContext<NaylothContext>(options =>
+    options.UseMySQL(connectionString));
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
+
 
 var app = builder.Build();
 
